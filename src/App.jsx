@@ -1,31 +1,27 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 
-// Student Pages
-import Home from "./pages/student/Home";
-
-// Admin Pages
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import ManageCategories from "./pages/admin/ManageCategories";
-import ManageNews from "./pages/admin/ManageNews";
+import Student from "./pages/Student";
+import Teacher from "./pages/Teacher";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import ManageCategories from "./pages/ManageCategories";
+import ManageNews from "./pages/ManageNews";
 
 function App() {
   return (
     <Router>
-      {/* Common Navbar for both Student & Admin */}
       <Navbar />
-
-      <Routes>
-        {/* Student Routes */}
-        <Route path="/" element={<Home />} />
-
-        {/* Admin Routes */}
-        <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/categories" element={<ManageCategories />} />
-        <Route path="/admin/news" element={<ManageNews />} />
-      </Routes>
+      <div className="container mt-4">
+        <Routes>
+          <Route path="/" element={<Student />} />
+          <Route path="/teacher" element={<Teacher />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/categories" element={<ManageCategories />} />
+          <Route path="/admin/news" element={<ManageNews />} />
+        </Routes>
+      </div>
     </Router>
   );
 }

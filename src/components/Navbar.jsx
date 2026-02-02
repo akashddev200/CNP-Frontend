@@ -1,39 +1,90 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Navbar() {
-  const location = useLocation();
-
-  const isActive = (path) =>
-    location.pathname === path
-      ? "btn btn-light btn-sm me-2"
-      : "btn btn-outline-light btn-sm me-2";
-
   return (
     <nav
-      className="navbar navbar-expand-lg navbar-dark shadow"
+      className="navbar navbar-expand-lg navbar-dark shadow-sm"
       style={{
-        background: "linear-gradient(90deg, #0f2027, #203a43, #2c5364)",
+        background: "linear-gradient(90deg,  #00d4ff, #020024)",
+        height: "90px"   // navbar height
       }}
     >
-      <div className="container">
-        <Link className="navbar-brand fw-bold" to="/">
-          🏫 Campus News Portal
+      <div className="container h-100 d-flex align-items-center">
+        {/* Brand */}
+        <Link
+          className="navbar-brand fw-bold fs-5 d-flex align-items-center"
+          to="/"
+        >
+          <span
+            className="me-2 d-flex align-items-center justify-content-center rounded"
+            style={{
+              background: "linear-gradient( #5312ca, #76d806)",
+              color: "#fdf6f6",
+              fontWeight: "bold",
+              width: "55px",   // logo width
+              height: "50px"   // logo height
+            }}
+          >
+            SBP
+          </span>
+          Campus News Portal
         </Link>
 
-        <div className="d-flex">
-          <Link className={isActive("/")} to="/">
-            Student
-          </Link>
-          <Link
-            className={
-              location.pathname.startsWith("/admin")
-                ? "btn btn-warning btn-sm"
-                : "btn btn-outline-warning btn-sm"
-            }
-            to="/admin"
-          >
-            Admin
-          </Link>
+        {/* Toggle */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        {/* Links */}
+        <div className="collapse navbar-collapse" id="navbarNav">
+          <div className="ms-auto d-flex align-items-center gap-2">
+            <Link
+              className="btn btn-outline-light d-flex align-items-center justify-content-center"
+              to="/"
+              style={{
+                width: "110px",
+                height: "40px",backgroundColor: "#db077c",
+                color: "#000",
+                fontSize: "14px"
+              }}
+            >
+              🎓 Student
+            </Link>
+
+            <Link
+              className="btn btn-outline-light d-flex align-items-center justify-content-center"
+              to="/teacher"
+              style={{
+                width: "110px",
+                height: "38px",
+                backgroundColor: "#05aa29",
+                color: "#000",
+                fontSize: "14px"
+              }}
+            >
+              📚 Teacher
+            </Link>
+
+            <Link
+              className="btn fw-semibold d-flex align-items-center justify-content-center"
+              to="/admin"
+              style={{
+                width: "110px",
+                height: "38px",
+                fontSize: "14px",
+                backgroundColor: "#ffc107",
+                color: "#000",
+                boxShadow: "0 4px 10px rgba(0,0,0,0.3)"
+              }}
+            >
+              🔐 Admin
+            </Link>
+          </div>
         </div>
       </div>
     </nav>
